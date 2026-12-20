@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AVA Moodle | Atividade 1.1 – Mapa das Expressões: Literal x Sentido Real no Dia a Dia</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-light: #1e6fb8;
+      --primary-bg: #eef5fc;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --success: #10b981;
+      --success-bg: #ecfdf5;
+      --danger: #ef4444;
+      --danger-bg: #fef2f2;
+      --bg: #f3f6f9;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 4px 20px rgba(15, 76, 129, 0.08);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Header AVA / Moodle */
+    .moodle-header {
+      background: linear-gradient(135deg, var(--primary) 0%, #093154 100%);
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .toggle-sidebar-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.2s;
+    }
+
+    .toggle-sidebar-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .badge-h5p {
+      background: var(--accent);
+      color: #111;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .course-title h1 {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .course-title span {
+      font-size: 12px;
+      opacity: 0.85;
+    }
+
+    .progress-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .progress-bar-container {
+      width: 140px;
+      height: 8px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--success);
+      width: 20%;
+      transition: width 0.4s ease;
+    }
+
+    /* Main Layout */
+    .book-wrapper {
+      display: flex;
+      flex: 1;
+      max-width: 1340px;
+      width: 100%;
+      margin: 20px auto;
+      padding: 0 16px;
+      gap: 20px;
+    }
+
+    /* Sidebar TOC */
+    .book-sidebar {
+      width: 290px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 20px 16px;
+      height: fit-content;
+      position: sticky;
+      top: 84px;
+      transition: all 0.3s ease;
+    }
+
+    .book-sidebar.collapsed {
+      display: none;
+    }
+
+    .sidebar-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .toc-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      transition: all 0.2s;
+      border: 1px solid transparent;
+    }
+
+    .toc-item:hover {
+      background: var(--primary-bg);
+      color: var(--primary);
+    }
+
+    .toc-item.active {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .toc-status {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--border);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .toc-item.active .toc-status {
+      background: #fff;
+      color: var(--primary);
+    }
+
+    .toc-item.completed .toc-status {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .vark-box {
+      margin-top: 20px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 12px;
+      color: #92400e;
+    }
+
+    .vark-box strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 13px;
+    }
+
+    /* Book Content Area */
+    .book-main {
+      flex: 1;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .page-header-bar {
+      background: #f8fafc;
+      padding: 14px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .page-content {
+      padding: 32px;
+      flex: 1;
+    }
+
+    .chapter-section {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .chapter-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography & Cards */
+    .tag-pill {
+      display: inline-block;
+      background: var(--primary-bg);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+
+    h2.chapter-title {
+      font-size: 26px;
+      color: var(--primary);
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    p.lead {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .info-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .info-card.accent {
+      border-left-color: var(--accent);
+    }
+
+    .info-card.success {
+      border-left-color: var(--success);
+    }
+
+    .info-card h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .info-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Comic & Hotspots Section */
+    .comic-container {
+      background: #f1f5f9;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .comic-instruction {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      background: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .hotspot-counter {
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-bg);
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    .svg-stage {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: inset 0 0 0 1px #cbd5e1;
+    }
+
+    svg.comic-svg {
+      width: 100%;
+      min-width: 720px;
+      height: auto;
+      display: block;
+    }
+
+    .hotspot-pin {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .hotspot-pin:hover {
+      transform: scale(1.18);
+    }
+
+    .pulse-ring {
+      animation: pulse 2s infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); opacity: 0.85; }
+      70% { transform: scale(1.45); opacity: 0; }
+      100% { transform: scale(0.95); opacity: 0; }
+    }
+
+    /* Modal / Inspector Panel for Hotspots */
+    .hotspot-inspector {
+      background: var(--primary-bg);
+      border: 2px solid var(--primary-light);
+      border-radius: 12px;
+      padding: 22px;
+      margin-top: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .inspector-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(15, 76, 129, 0.15);
+      padding-bottom: 10px;
+    }
+
+    .inspector-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .comparison-boxes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .comparison-boxes {
+        grid-template-columns: 1fr;
+      }
+      .book-wrapper {
+        flex-direction: column;
+      }
+      .book-sidebar {
+        width: 100%;
+        position: static;
+      }
+    }
+
+    .comp-box {
+      background: #fff;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .comp-box.literal {
+      border-top: 4px solid var(--danger);
+    }
+
+    .comp-box.real {
+      border-top: 4px solid var(--success);
+    }
+
+    .comp-label {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .comp-box.literal .comp-label { color: var(--danger); }
+    .comp-box.real .comp-label { color: var(--success); }
+
+    /* Flip Cards (Page 3) */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .flip-card {
+      background-color: transparent;
+      height: 230px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+    }
+
+    .flip-card-front {
+      background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
+    }
+
+    .flip-card-front .emoji-icon {
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    .flip-card-front h4 {
+      font-size: 18px;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .flip-card-front span.hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .flip-card-back {
+      background: var(--primary);
+      color: #fff;
+      transform: rotateY(180deg);
+      text-align: left;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .flip-card-back .tag-back {
+      background: rgba(255,255,255,0.2);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .flip-card-back p {
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    /* Quiz H5P (Page 4) */
+    .quiz-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .quiz-q {
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quiz-opt {
+      padding: 12px 16px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: left;
+      font-size: 14px;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--primary-light);
+      background: var(--primary-bg);
+    }
+
+    .quiz-opt.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #065f46;
+      font-weight: 600;
+    }
+
+    .quiz-opt.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #991b1b;
+    }
+
+    .quiz-feedback {
+      margin-top: 10px;
+      font-size: 13.5px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      display: none;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    .quiz-feedback.ok {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .quiz-feedback.err {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* Footer Navigation */
+    .book-footer {
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-btn {
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: #f1f5f9;
+    }
+
+    .nav-btn.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .nav-btn.primary:hover:not(:disabled) {
+      background: var(--primary-light);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Summary Box */
+    .summary-banner {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 28px;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .summary-stats {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .stat-pill {
+      background: rgba(255,255,255,0.15);
+      padding: 12px 20px;
+      border-radius: 10px;
+      min-width: 140px;
+    }
+
+    .stat-pill strong {
+      display: block;
+      font-size: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top AVA Moodle Bar -->
+  <header class="moodle-header">
+    <div class="header-left">
+      <button class="toggle-sidebar-btn" onclick="toggleSidebar()" title="Alternar Sumário">☰</button>
+      <div>
+        <span class="badge-h5p">AVA Moodle • H5P Livro Interativo</span>
+        <div class="course-title">
+          <h1>Atividade 1.1 – Mapa das Expressões: Literal x Sentido Real no Dia a Dia</h1>
+          <span>Recurso: Quadrinho Visual Ilustrado com Hotspots Clicáveis (Linguagem Visual – VARK / Felder-Silverman)</span>
+        </div>
+      </div>
+    </div>
+    <div class="progress-header">
+      <span id="progress-text">Progresso: 20%</span>
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="book-wrapper">
+    <!-- Sidebar Table of Contents -->
+    <aside class="book-sidebar" id="sidebar">
+      <div class="sidebar-title">
+        <span>Sumário do Livro</span>
+        <span>5 Capítulos</span>
+      </div>
+      <ul class="toc-list" id="toc-list">
+        <li class="toc-item active" onclick="goToPage(0)">
+          <span class="toc-status">1</span>
+          <span>Introdução & Guia Visual</span>
+        </li>
+        <li class="toc-item" onclick="goToPage(1)">
+          <span class="toc-status">2</span>
+          <span>Quadrinho com Hotspots</span>
+        </li>
+        <li class="toc-item" onclick="goToPage(2)">
+          <span class="toc-status">3</span>
+          <span>Cartões Viráveis (Flashcards)</span>
+        </li>
+        <li class="toc-item" onclick="goToPage(3)">
+          <span class="toc-status">4</span>
+          <span>Desafio H5P: Teste Rápido</span>
+        </li>
+        <li class="toc-item" onclick="goToPage(4)">
+          <span class="toc-status">5</span>
+          <span>Síntese & Conclusão</span>
+        </li>
+      </ul>
+
+      <div class="vark-box">
+        <strong>🎨 Abordagem Pedagógica</strong>
+        Este objeto utiliza ancoragem visual dupla (<em>Visual / Espacial</em> – modelos <strong>VARK</strong> e <strong>Felder-Silverman</strong>), contrapondo a imagem literal à situação comunicativa real para fixação semântica.
+      </div>
+    </aside>
+
+    <!-- Main Book Page -->
+    <main class="book-main">
+      <div class="page-header-bar">
+        <span id="breadcrumb">Capítulo 1 de 5 • Introdução & Guia Visual</span>
+        <span>Tempo estimado: 10 min</span>
+      </div>
+
+      <div class="page-content">
+        <!-- PAGE 1: INTRO -->
+        <section class="chapter-section active" id="page-0">
+          <span class="tag-pill">Unidade 1 • Semântica e Pragmática no Cotidiano</span>
+          <h2 class="chapter-title">Bem-vindo ao Mapa das Expressões!</h2>
+          <p class="lead">
+            No dia a dia, usamos dezenas de expressões idiomáticas que, se interpretadas ao pé da letra, geram cenas absurdas e engraçadas. Neste livro interativo, você vai explorar a fronteira entre o <strong>Sentido Literal (Denotativo)</strong> e o <strong>Sentido Real / Figurado (Conotativo)</strong>.
+          </p>
+
+          <div class="info-grid">
+            <div class="info-card">
+              <h3>🔍 1. Sentido Literal</h3>
+              <p>É o significado dicionarizado, exato e concreto de cada palavra isolada. Ex.: <em>"Engolir um sapo"</em> literalmente significaria ingerir um anfíbio.</p>
+            </div>
+            <div class="info-card success">
+              <h3>💡 2. Sentido Real (Idiomático)</h3>
+              <p>É a intenção comunicativa compartilhada culturalmente pelos falantes. Ex.: <em>Suportar uma ofensa ou injustiça em silêncio</em>.</p>
+            </div>
+            <div class="info-card accent">
+              <h3>👁️ 3. Por que Linguagem Visual?</h3>
+              <p>Segundo os modelos <strong>VARK</strong> e <strong>Felder-Silverman</strong>, associar metáforas verbais a cenas ilustradas acelera a retenção e evita falhas de interpretação.</p>
+            </div>
+          </div>
+
+          <div style="background: #f1f5f9; padding: 18px; border-radius: 10px; margin-top: 20px;">
+            <strong>📌 Como navegar nesta atividade:</strong>
+            <ul style="margin-left: 20px; margin-top: 8px; font-size: 14.5px; color: var(--text);">
+              <li>No <strong>Capítulo 2</strong>, clique nos <strong>6 pinos pulsantes (hotspots)</strong> dentro da história em quadrinhos para revelar a comparação entre a cena literal e o uso real.</li>
+              <li>No <strong>Capítulo 3</strong>, pratique com os <strong>Cartões Interativos 3D</strong> filtrados por contexto (Trabalho, Cotidiano e Emoções).</li>
+              <li>No <strong>Capítulo 4</strong>, responda ao <strong>Quiz H5P</strong> com feedback imediato para validar sua aprendizagem.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- PAGE 2: COMIC WITH HOTSPOTS -->
+        <section class="chapter-section" id="page-1">
+          <span class="tag-pill">Infográfico Interativo • H5P Image Hotspots</span>
+          <h2 class="chapter-title">Quadrinho Visual: Um Dia Cheio de Expressões</h2>
+          <p class="lead">
+            Observe as cenas abaixo. O que os personagens dizem cria imagens literais curiosas! Clique nos botões numerados <strong>(1 a 6)</strong> na ilustração para abrir o mapa comparativo.
+          </p>
+
+          <div class="comic-container">
+            <div class="comic-instruction">
+              <span>🖱️ <strong>Clique nos marcadores (+)</strong> sobre os quadrinhos para inspecionar cada expressão:</span>
+              <span class="hotspot-counter" id="hotspot-progress">Explorados: 0 / 6</span>
+            </div>
+
+            <div class="svg-stage">
+              <svg class="comic-svg" viewBox="0 0 900 470" xmlns="http://www.w3.org/2000/svg">
+                <!-- Background -->
+                <rect width="900" height="470" fill="#e2e8f0" rx="8"/>
+
+                <!-- PANEL 1: Escritório / Engolir sapo & Segurar vela -->
+                <g transform="translate(15, 15)">
+                  <rect width="280" height="210" fill="#fef3c7" stroke="#1e293b" stroke-width="3" rx="6"/>
+                  <rect x="0" y="0" width="280" height="26" fill="#1e293b"/>
+                  <text x="12" y="18" fill="#fff" font-size="12" font-weight="bold">CENA 1: NO ESCRITÓRIO</text>
+                  <!-- Desk -->
+                  <rect x="20" y="145" width="140" height="65" fill="#b45309" stroke="#1e293b" stroke-width="2"/>
+                  <!-- Character 1 -->
+                  <circle cx="75" cy="95" r="24" fill="#fed7aa" stroke="#1e293b" stroke-width="2"/>
+                  <path d="M51 155 Q75 120 99 155" fill="#2563eb" stroke="#1e293b" stroke-width="2"/>
+                  <!-- Frog thought bubble -->
+                  <ellipse cx="145" cy="65" rx="45" ry="26" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+                  <text x="145" y="62" text-anchor="middle" font-size="20">🐸</text>
+                  <text x="145" y="80" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e293b">"Engoli um sapo!"</text>
+
+                  <!-- Character 2 holding candle -->
+                  <circle cx="225" cy="105" r="22" fill="#fed7aa" stroke="#1e293b" stroke-width="2"/>
+                  <path d="M203 165 Q225 130 247 165" fill="#10b981" stroke="#1e293b" stroke-width="2"/>
+                  <rect x="242" y="115" width="10" height="30" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+                  <path d="M247 102 Q253 110 247 115 Q241 110 247 102" fill="#f59e0b"/>
+                  <rect x="175" y="172" width="98" height="28" rx="6" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+                  <text x="224" y="190" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e293b">"Segurando vela..."</text>
+                </g>
+
+                <!-- PANEL 2: Reunião / Pisando em ovos & Colocar a mão no fogo -->
+                <g transform="translate(310, 15)">
+                  <rect width="280" height="210" fill="#dbeafe" stroke="#1e293b" stroke-width="3" rx="6"/>
+                  <rect x="0" y="0" width="280" height="26" fill="#1e293b"/>
+                  <text x="12" y="18" fill="#fff" font-size="12" font-weight="bold">CENA 2: REUNIÃO TENSA</text>
+                  <!-- Floor & Eggs -->
+                  <line x1="10" y1="185" x2="270" y2="185" stroke="#1e293b" stroke-width="2"/>
+                  <ellipse cx="55" cy="178" rx="10" ry="7" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+                  <ellipse cx="85" cy="178" rx="10" ry="7" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+                  <ellipse cx="115" cy="178" rx="10" ry="7" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+                  <!-- Character tiptoeing -->
+                  <circle cx="85" cy="95" r="22" fill="#fed7aa" stroke="#1e293b" stroke-width="2"/>
+                  <path d="M65 150 L85 118 L105 150 Z" fill="#7c3aed" stroke="#1e293b" stroke-width="2"/>
+                  <rect x="20" y="38" width="130" height="28" rx="6" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+                  <text x="85" y="56" text-anchor="middle" font-size="10" font-weight="bold">"Pisando em ovos!"</text>
+
+                  <!-- Character near fire -->
+                  <circle cx="215" cy="95" r="22" fill="#fed7aa" stroke="#1e293b" stroke-width="2"/>
+                  <path d="M195 155 Q215 120 235 155" fill="#dc2626" stroke="#1e293b" stroke-width="2"/>
+                  <text x="175" y="152" font-size="28">🔥</text>
+                  <rect x="155" y="38" width="115" height="28" rx="6" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+                  <text x="212" y="56" text-anchor="middle" font-size="10" font-weight="bold">"Mão no fogo por ele"</text>
+                </g>
+
+                <!-- PANEL 3: Café / Tempestade em copo d'água & Tirar o cavalinho da chuva -->
+                <g transform="translate(605, 15)">
+                  <rect width="280" height="210" fill="#dcfce7" stroke="#1e293b" stroke-width="3" rx="6"/>
+                  <rect x="0" y="0" width="280" height="26" fill="#1e293b"/>
+                  <text x="12" y="18" fill="#fff" font-size="12" font-weight="bold">CENA 3: PAUSA PRO CAFÉ</text>
+                  <!-- Giant glass with storm -->
+                  <polygon points="45,115 95,115 88,185 52,185" fill="#bae6fd" stroke="#1e293b" stroke-width="2"/>
+                  <text x="70" y="105" text-anchor="middle" font-size="26">⛈️</text>
+                  <rect x="15" y="42" width="125" height="32" rx="6" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+                  <text x="77" y="56" text-anchor="middle" font-size="9.5" font-weight="bold">"Tempestade em</text>
+                  <text x="77" y="68" text-anchor="middle" font-size="9.5" font-weight="bold">copo d'água!"</text>
+
+                  <!-- Little horse in rain -->
+                  <text x="215" y="102" text-anchor="middle" font-size="24">🌧️</text>
+                  <text x="215" y="148" text-anchor="middle" font-size="34">🐴</text>
+                  <rect x="148" y="164" width="122" height="34" rx="6" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+                  <text x="209" y="179" text-anchor="middle" font-size="9.5" font-weight="bold">"Tire o cavalinho</text>
+                  <text x="209" y="191" text-anchor="middle" font-size="9.5" font-weight="bold">da chuva!"</text>
+                </g>
+
+                <!-- Bottom Legend Banner inside SVG -->
+                <g transform="translate(15, 240)">
+                  <rect width="870" height="215" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="8"/>
+                  <text x="24" y="34" fill="#0f4c81" font-size="16" font-weight="bold">🗺️ Legenda Rápida do Mapa Visual (Clique nos botões abaixo ou nas cenas acima)</text>
+                  <line x1="24" y1="48" x2="846" y2="48" stroke="#e2e8f0" stroke-width="1.5"/>
+
+                  <!-- Visual mini-cards inside SVG -->
+                  <g transform="translate(24, 65)">
+                    <rect width="260" height="60" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+                    <text x="44" y="25" font-size="13" font-weight="bold" fill="#1e293b">1. Engolir um sapo</text>
+                    <text x="44" y="44" font-size="11.5" fill="#64748b">Contexto: Frustração / Trabalho</text>
+                  </g>
+                  <g transform="translate(304, 65)">
+                    <rect width="260" height="60" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+                    <text x="44" y="25" font-size="13" font-weight="bold" fill="#1e293b">2. Segurar vela</text>
+                    <text x="44" y="44" font-size="11.5" fill="#64748b">Contexto: Relações Sociais</text>
+                  </g>
+                  <g transform="translate(584, 65)">
+                    <rect width="260" height="60" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+                    <text x="44" y="25" font-size="13" font-weight="bold" fill="#1e293b">3. Pisar em ovos</text>
+                    <text x="44" y="44" font-size="11.5" fill="#64748b">Contexto: Cautela / Negociação</text>
+                  </g>
+
+                  <g transform="translate(24, 138)">
+                    <rect width="260" height="60" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+                    <text x="44" y="25" font-size="13" font-weight="bold" fill="#1e293b">4. Colocar a mão no fogo</text>
+                    <text x="44" y="44" font-size="11.5" fill="#64748b">Contexto: Confiança / Lealdade</text>
+                  </g>
+                  <g transform="translate(304, 138)">
+                    <rect width="260" height="60" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+                    <text x="44" y="25" font-size="13" font-weight="bold" fill="#1e293b">5. Tempestade em copo d'água</text>
+                    <text x="44" y="44" font-size="11.5" fill="#64748b">Contexto: Exagero / Emoções</text>
+                  </g>
+                  <g transform="translate(584, 138)">
+                    <rect width="260" height="60" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+                    <text x="44" y="25" font-size="13" font-weight="bold" fill="#1e293b">6. Tirar o cavalinho da chuva</text>
+                    <text x="44" y="44" font-size="11.5" fill="#64748b">Contexto: Expectativa / Recusa</text>
+                  </g>
+                </g>
+
+                <!-- INTERACTIVE HOTSPOT PINS -->
+                <!-- Hotspot 1 -->
+                <g class="hotspot-pin" onclick="selectHotspot(0)" transform="translate(155, 115)">
+                  <circle r="18" fill="#ef4444" class="pulse-ring"/>
+                  <circle r="14" fill="#ef4444" stroke="#fff" stroke-width="2.5"/>
+                  <text y="5" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">1</text>
+                </g>
+                <!-- Hotspot 2 -->
+                <g class="hotspot-pin" onclick="selectHotspot(1)" transform="translate(262, 135)">
+                  <circle r="18" fill="#ef4444" class="pulse-ring"/>
+                  <circle r="14" fill="#ef4444" stroke="#fff" stroke-width="2.5"/>
+                  <text y="5" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">2</text>
+                </g>
+                <!-- Hotspot 3 -->
+                <g class="hotspot-pin" onclick="selectHotspot(2)" transform="translate(395, 165)">
+                  <circle r="18" fill="#ef4444" class="pulse-ring"/>
+                  <circle r="14" fill="#ef4444" stroke="#fff" stroke-width="2.5"/>
+                  <text y="5" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">3</text>
+                </g>
+                <!-- Hotspot 4 -->
+                <g class="hotspot-pin" onclick="selectHotspot(3)" transform="translate(495, 145)">
+                  <circle r="18" fill="#ef4444" class="pulse-ring"/>
+                  <circle r="14" fill="#ef4444" stroke="#fff" stroke-width="2.5"/>
+                  <text y="5" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">4</text>
+                </g>
+                <!-- Hotspot 5 -->
+                <g class="hotspot-pin" onclick="selectHotspot(4)" transform="translate(675, 145)">
+                  <circle r="18" fill="#ef4444" class="pulse-ring"/>
+                  <circle r="14" fill="#ef4444" stroke="#fff" stroke-width="2.5"/>
+                  <text y="5" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">5</text>
+                </g>
+                <!-- Hotspot 6 -->
+                <g class="hotspot-pin" onclick="selectHotspot(5)" transform="translate(820, 140)">
+                  <circle r="18" fill="#ef4444" class="pulse-ring"/>
+                  <circle r="14" fill="#ef4444" stroke="#fff" stroke-width="2.5"/>
+                  <text y="5" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">6</text>
+                </g>
+
+                <!-- Legend Pins (clickable too) -->
+                <g class="hotspot-pin" onclick="selectHotspot(0)" transform="translate(58, 335)">
+                  <circle r="13" fill="#0f4c81"/><text y="4.5" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">1</text>
+                </g>
+                <g class="hotspot-pin" onclick="selectHotspot(1)" transform="translate(338, 335)">
+                  <circle r="13" fill="#0f4c81"/><text y="4.5" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">2</text>
+                </g>
+                <g class="hotspot-pin" onclick="selectHotspot(2)" transform="translate(618, 335)">
+                  <circle r="13" fill="#0f4c81"/><text y="4.5" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">3</text>
+                </g>
+                <g class="hotspot-pin" onclick="selectHotspot(3)" transform="translate(58, 408)">
+                  <circle r="13" fill="#0f4c81"/><text y="4.5" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">4</text>
+                </g>
+                <g class="hotspot-pin" onclick="selectHotspot(4)" transform="translate(338, 408)">
+                  <circle r="13" fill="#0f4c81"/><text y="4.5" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">5</text>
+                </g>
+                <g class="hotspot-pin" onclick="selectHotspot(5)" transform="translate(618, 408)">
+                  <circle r="13" fill="#0f4c81"/><text y="4.5" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">6</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Hotspot Detail Viewer -->
+          <div class="hotspot-inspector" id="hotspot-inspector">
+            <div class="inspector-header">
+              <span class="inspector-title" id="hs-title">👆 Selecione um Hotspot (1 a 6) acima para inspecionar</span>
+              <span class="tag-pill" id="hs-badge" style="margin:0;">Aguardando clique</span>
+            </div>
+            <p id="hs-intro" style="font-size: 14.5px; color: var(--text);">
+              Clique em qualquer marcador vermelho no quadrinho ou azul na legenda para visualizar o contraste entre a imagem literal e o significado real usado na comunicação diária.
+            </p>
+            <div class="comparison-boxes" id="hs-boxes" style="display: none;">
+              <div class="comp-box literal">
+                <div class="comp-label">❌ Sentido Literal (Ao pé da letra)</div>
+                <p id="hs-literal" style="font-size: 14px;"></p>
+              </div>
+              <div class="comp-box real">
+                <div class="comp-label">✅ Sentido Real (Uso no Dia a Dia)</div>
+                <p id="hs-real" style="font-size: 14px;"></p>
+                <p id="hs-example" style="font-size: 13px; margin-top: 8px; color: #065f46; font-style: italic;"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 3: FLASHCARDS -->
+        <section class="chapter-section" id="page-2">
+          <span class="tag-pill">Prática Visual • Cartões Interativos</span>
+          <h2 class="chapter-title">Baralho Semântico: Literal x Sentido Real</h2>
+          <p class="lead">
+            Clique em cada cartão para virá-lo e conferir o sentido real e um exemplo prático. Use os filtros para organizar por situação comunicativa.
+          </p>
+
+          <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterCards('all', this)">Todos (6)</button>
+            <button class="filter-btn" onclick="filterCards('trabalho', this)">Ambiente de Trabalho</button>
+            <button class="filter-btn" onclick="filterCards('cotidiano', this)">Cotidiano & Relações</button>
+            <button class="filter-btn" onclick="filterCards('emocoes', this)">Emoções & Atitudes</button>
+          </div>
+
+          <div class="cards-grid" id="cards-grid"></div>
+        </section>
+
+        <!-- PAGE 4: QUIZ H5P -->
+        <section class="chapter-section" id="page-3">
+          <span class="tag-pill">Avaliação Formativa • H5P Question Set</span>
+          <h2 class="chapter-title">Desafio de Interpretação no Dia a Dia</h2>
+          <p class="lead">
+            Leia as situações reais abaixo e escolha a alternativa que traduz corretamente o sentido figurado empregado.
+          </p>
+
+          <div id="quiz-container"></div>
+        </section>
+
+        <!-- PAGE 5: SUMMARY -->
+        <section class="chapter-section" id="page-4">
+          <span class="tag-pill">Encerramento • Relatório do Estudante</span>
+          <h2 class="chapter-title">Parabéns por concluir o Livro Interativo!</h2>
+          <p class="lead">
+            Você percorreu o mapa visual das expressões idiomáticas, contrastando imagens literais e sentidos pragmáticos do cotidiano.
+          </p>
+
+          <div class="summary-banner">
+            <h3 style="font-size: 22px; margin-bottom: 6px;">Resumo da Sua Participação no AVA</h3>
+            <p style="opacity: 0.9; font-size: 14px;">Atividade 1.1 – Mapa das Expressões: Literal x Sentido Real no Dia a Dia</p>
+            <div class="summary-stats">
+              <div class="stat-pill">
+                <strong id="stat-hotspots">0/6</strong>
+                <span>Hotspots Explorados</span>
+              </div>
+              <div class="stat-pill">
+                <strong id="stat-quiz">0/3</strong>
+                <span>Acertos no Quiz</span>
+              </div>
+              <div class="stat-pill">
+                <strong id="stat-completion">100%</strong>
+                <span>Leitura do Livro</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-card">
+              <h3>🧠 Síntese Conceitual</h3>
+              <p>Compreender expressões idiomáticas exige ir além da soma das palavras isoladas, observando o contexto social, cultural e visual da interação.</p>
+            </div>
+            <div class="info-card success">
+              <h3>🎯 Dica de Estudo (VARK)</h3>
+              <p>Sempre que encontrar uma expressão nova em outro idioma ou região, desenhe ou imagine sua cena literal ao lado do significado real para criar uma âncora visual duradoura.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Book Footer Controls -->
+      <footer class="book-footer">
+        <button class="nav-btn" id="btn-prev" onclick="prevPage()" disabled>← Capítulo Anterior</button>
+        <span style="font-size: 13px; color: var(--text-muted);" id="footer-indicator">Página 1 de 5</span>
+        <button class="nav-btn primary" id="btn-next" onclick="nextPage()">Próximo Capítulo →</button>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Data for Hotspots
+    const hotspotsData = [
+      {
+        title: "1. Engolir um sapo",
+        category: "Trabalho & Conflitos",
+        literal: "Colocar um anfíbio vivo na boca e engoli-lo inteiro — algo biologicamente absurdo e repulsivo.",
+        real: "Suportar em silêncio uma crítica injusta, provocação ou ordem desagradável para evitar um conflito maior.",
+        example: "Exemplo: 'Ouvi reclamações injustas na reunião, mas engoli o sapo para não perder o emprego.'"
+      },
+      {
+        title: "2. Segurar vela",
+        category: "Relações Sociais",
+        literal: "Ficar de pé iluminando um ambiente escuro com uma vela de cera nas mãos.",
+        real: "Acompanhar um casal de namorados ou apaixonados ficando sobrando na conversa ou no passeio.",
+        example: "Exemplo: 'Fui ao cinema com meu amigo e a namorada dele e acabei segurando vela a noite toda.'"
+      },
+      {
+        title: "3. Pisar em ovos",
+        category: "Cautela & Negociação",
+        literal: "Caminhar descalço sobre cascas de ovos frágeis tentando não quebrá-las.",
+        real: "Agir ou falar com extremo cuidado e delicadeza em uma situação sensível para não magoar ninguém ou gerar crise.",
+        example: "Exemplo: 'O clima na equipe está tenso; precisamos pisar em ovos ao falar sobre metas.'"
+      },
+      {
+        title: "4. Colocar a mão no fogo",
+        category: "Confiança & Lealdade",
+        literal: "Submeter a própria pele às chamas sem medo de sofrer queimaduras.",
+        real: "Garantir com absoluta certeza a honestidade, competência ou inocência de outra pessoa.",
+        example: "Exemplo: 'Conheço a ética da Marina há anos; coloco minha mão no fogo por ela.'"
+      },
+      {
+        title: "5. Fazer tempestade em copo d'água",
+        category: "Emoções & Exagero",
+        literal: "Criar raios, trovões e ondas gigantes dentro de um pequeno copo de cozinha.",
+        real: "Reagir de forma exagerada e dramática diante de um problema pequeno e fácil de resolver.",
+        example: "Exemplo: 'Foi só um atraso de cinco minutos no relatório, não faça tempestade em copo d'água!'"
+      },
+      {
+        title: "6. Tirar o cavalinho da chuva",
+        category: "Expectativa & Recusa",
+        literal: "Guardar um pequeno cavalo que estava exposto ao temporal para que ele não se molhe.",
+        real: "Desistir de uma ideia, expectativa ou pedido porque aquilo certamente não vai acontecer.",
+        example: "Exemplo: 'Achou que ia sair mais cedo hoje? Pode tirar o cavalinho da chuva!'"
+      }
+    ];
+
+    // Data for Flip Cards
+    const flashcardsData = [
+      {
+        emoji: "🐸",
+        expr: "Engolir um sapo",
+        cat: "trabalho",
+        catLabel: "Trabalho",
+        real: "Aceitar uma situação desagradável ou injusta sem reclamar no momento.",
+        ex: "“Engoli o sapo durante a reunião para manter a calma.”"
+      },
+      {
+        emoji: "🕯️",
+        expr: "Segurar vela",
+        cat: "cotidiano",
+        catLabel: "Cotidiano",
+        real: "Ficar de acompanhante isolado junto a um casal em momento romântico.",
+        ex: "“Não quero sair só com vocês dois para não segurar vela.”"
+      },
+      {
+        emoji: "🥚",
+        expr: "Pisar em ovos",
+        cat: "trabalho",
+        catLabel: "Trabalho",
+        real: "Tratar um assunto delicado com máxima cautela para evitar atritos.",
+        ex: "“Ao negociar o orçamento, todos estavam pisando em ovos.”"
+      },
+      {
+        emoji: "🔥",
+        expr: "Colocar a mão no fogo",
+        cat: "cotidiano",
+        catLabel: "Relações",
+        real: "Confiar plenamente e defender o caráter ou a palavra de alguém.",
+        ex: "“Ele nunca mentiu; coloco a mão no fogo por ele.”"
+      },
+      {
+        emoji: "⛈️",
+        expr: "Tempestade em copo d'água",
+        cat: "emocoes",
+        catLabel: "Emoções",
+        real: "Dar proporção gigantesca a um contratempo simples e passageiro.",
+        ex: "“Calma, isso tem solução! Não faça tempestade em copo d'água.”"
+      },
+      {
+        emoji: "🐴",
+        expr: "Tirar o cavalinho da chuva",
+        cat: "emocoes",
+        catLabel: "Atitudes",
+        real: "Abandonar a esperança de conseguir algo que não será concedido.",
+        ex: "“Se pensa que não vai estudar para a prova, tire o cavalinho da chuva.”"
+      }
+    ];
+
+    // Data for Quiz
+    const quizData = [
+      {
+        q: "1. Durante o projeto, Carlos disse: 'Precisamos pisar em ovos com o cliente hoje'. O que ele quis dizer?",
+        options: [
+          "Que o chão do escritório estava escorregadio.",
+          "Que a equipe deveria falar e agir com muito cuidado para não gerar conflito.",
+          "Que o cliente trabalhava em uma granja."
+        ],
+        correct: 1,
+        feedback: "Correto! 'Pisar em ovos' significa agir com cautela e tato em situações delicadas."
+      },
+      {
+        q: "2. Quando alguém diz 'Pode tirar o cavalinho da chuva', qual é a intenção comunicativa real?",
+        options: [
+          "Avisar que a previsão do tempo indica temporal.",
+          "Pedir ajuda para cuidar de animais.",
+          "Dizer para a pessoa desistir da expectativa, pois algo não vai acontecer."
+        ],
+        correct: 2,
+        feedback: "Muito bem! A expressão alerta que uma esperança ou plano não vai se concretizar."
+      },
+      {
+        q: "3. Qual expressão melhor descreve alguém que se desespera por causa de um pequeno erro de digitação?",
+        options: [
+          "Fazer tempestade em copo d'água.",
+          "Colocar a mão no fogo.",
+          "Segurar vela."
+        ],
+        correct: 0,
+        feedback: "Exato! 'Fazer tempestade em copo d'água' retrata o exagero emocional diante de algo simples."
+      }
+    ];
+
+    let currentPage = 0;
+    const totalPages = 5;
+    const visitedPages = new Set([0]);
+    const exploredHotspots = new Set();
+    const quizAnswers = {};
+
+    // Navigation Functions
+    function goToPage(index) {
+      currentPage = index;
+      visitedPages.add(index);
+
+      document.querySelectorAll('.chapter-section').forEach((sec, i) => {
+        sec.classList.toggle('active', i === index);
+      });
+
+      document.querySelectorAll('.toc-item').forEach((item, i) => {
+        item.classList.toggle('active', i === index);
+        if (visitedPages.has(i) && i !== index) {
+          item.classList.add('completed');
+        }
+      });
+
+      const titles = [
+        "Introdução & Guia Visual",
+        "Quadrinho com Hotspots",
+        "Cartões Viráveis (Flashcards)",
+        "Desafio H5P: Teste Rápido",
+        "Síntese & Conclusão"
+      ];
+
+      document.getElementById('breadcrumb').textContent = `Capítulo ${index + 1} de ${totalPages} • ${titles[index]}`;
+      document.getElementById('footer-indicator').textContent = `Página ${index + 1} de ${totalPages}`;
+      document.getElementById('btn-prev').disabled = index === 0;
+      document.getElementById('btn-next').disabled = index === totalPages - 1;
+
+      updateProgress();
+      if (index === 4) updateSummaryStats();
+    }
+
+    function nextPage() {
+      if (currentPage < totalPages - 1) goToPage(currentPage + 1);
+    }
+
+    function prevPage() {
+      if (currentPage > 0) goToPage(currentPage - 1);
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('collapsed');
+    }
+
+    function updateProgress() {
+      const pct = Math.round((visitedPages.size / totalPages) * 100);
+      document.getElementById('progress-text').textContent = `Progresso: ${pct}%`;
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+    }
+
+    // Hotspot Selection
+    function selectHotspot(idx) {
+      const data = hotspotsData[idx];
+      exploredHotspots.add(idx);
+
+      document.getElementById('hotspot-progress').textContent = `Explorados: ${exploredHotspots.size} / 6`;
+      document.getElementById('hs-title').textContent = data.title;
+      document.getElementById('hs-badge').textContent = data.category;
+      document.getElementById('hs-intro').style.display = 'none';
+      document.getElementById('hs-boxes').style.display = 'grid';
+      document.getElementById('hs-literal').textContent = data.literal;
+      document.getElementById('hs-real').textContent = data.real;
+      document.getElementById('hs-example').textContent = data.example;
+    }
+
+    // Render Flashcards
+    function renderCards(filter = 'all') {
+      const grid = document.getElementById('cards-grid');
+      grid.innerHTML = '';
+
+      const filtered = filter === 'all'
+        ? flashcardsData
+        : flashcardsData.filter(c => c.cat === filter);
+
+      filtered.forEach(card => {
+        const el = document.createElement('div');
+        el.className = 'flip-card';
+        el.onclick = () => el.classList.toggle('flipped');
+        el.innerHTML = `
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="emoji-icon">${card.emoji}</div>
+              <h4>${card.expr}</h4>
+              <span class="tag-pill" style="margin:4px 0;">${card.catLabel}</span>
+              <span class="hint">🔄 Clique para ver o sentido real</span>
+            </div>
+            <div class="flip-card-back">
+              <span class="tag-back">SENTIDO REAL • ${card.catLabel.toUpperCase()}</span>
+              <p><strong>Significado:</strong> ${card.real}</p>
+              <p style="font-style:italic; opacity:0.9;">${card.ex}</p>
+            </div>
+          </div>
+        `;
+        grid.appendChild(el);
+      });
+    }
+
+    function filterCards(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCards(cat);
+    }
+
+    // Render Quiz
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = '';
+
+      quizData.forEach((item, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'quiz-card';
+
+        const optsHtml = item.options.map((opt, oIdx) => `
+          <button class="quiz-opt" id="q-${qIdx}-opt-${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})">
+            <span>${String.fromCharCode(65 + oIdx)})</span>
+            <span>${opt}</span>
+          </button>
+        `).join('');
+
+        card.innerHTML = `
+          <div class="quiz-q">${item.q}</div>
+          <div class="quiz-options">${optsHtml}</div>
+          <div class="quiz-feedback" id="q-fb-${qIdx}"></div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      const item = quizData[qIdx];
+      const isCorrect = oIdx === item.correct;
+      quizAnswers[qIdx] = isCorrect;
+
+      item.options.forEach((_, idx) => {
+        const btn = document.getElementById(`q-${qIdx}-opt-${idx}`);
+        btn.disabled = true;
+        if (idx === item.correct) btn.classList.add('correct');
+        else if (idx === oIdx && !isCorrect) btn.classList.add('wrong');
+      });
+
+      const fb = document.getElementById(`q-fb-${qIdx}`);
+      fb.textContent = isCorrect ? item.feedback : `Ops! Não foi dessa vez. ${item.feedback}`;
+      fb.className = `quiz-feedback show ${isCorrect ? 'ok' : 'err'}`;
+    }
+
+    function updateSummaryStats() {
+      document.getElementById('stat-hotspots').textContent = `${exploredHotspots.size}/6`;
+      const correctCount = Object.values(quizAnswers).filter(Boolean).length;
+      document.getElementById('stat-quiz').textContent = `${correctCount}/${quizData.length}`;
+      const pct = Math.round((visitedPages.size / totalPages) * 100);
+      document.getElementById('stat-completion').textContent = `${pct}%`;
+    }
+
+    // Init
+    renderCards();
+    renderQuiz();
+  </script>
+</body>
+</html>
